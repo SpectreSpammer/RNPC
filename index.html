@@ -131,13 +131,33 @@
         <div class="container">
           <div class="hero-inner">
             <div class="hero-media">
-                <img src="assets/onepage2/img/bg/computer.jpg" width="910" height="607" fetchpriority="high"
-                    alt="Computer parts and repair tools laid out on a white table">
+                <!-- Image-only carousel: the text and buttons beside it stay fixed -->
+                <div class="hero-carousel" role="region" aria-roledescription="carousel" aria-label="Repair photos">
+                    <div class="hero-track" aria-live="off">
+                        <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                            <img src="assets/onepage2/img/bg/computer.jpg" width="910" height="607" fetchpriority="high"
+                                alt="Desktop computer parts and repair tools laid out on a white table">
+                        </div>
+                        <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="2 of 3">
+                            <img src="assets/onepage2/img/bg/laptop.jpg" width="1983" height="1322" decoding="async"
+                                alt="Open laptop showing its motherboard, with a screwdriver resting on it">
+                        </div>
+                        <div class="hero-slide" role="group" aria-roledescription="slide" aria-label="3 of 3">
+                            <img src="assets/onepage2/img/bg/mobile.jpg" width="910" height="607" decoding="async"
+                                alt="Smartphone taken apart for repair, with its circuit board and tools">
+                        </div>
+                    </div>
+                    <div class="hero-dots">
+                        <button type="button" class="hero-dot" aria-label="Show photo 1: desktop repair"></button>
+                        <button type="button" class="hero-dot" aria-label="Show photo 2: laptop repair"></button>
+                        <button type="button" class="hero-dot" aria-label="Show photo 3: phone repair"></button>
+                    </div>
+                </div>
             </div>
             <div class="hero-text">
                 <h1 class="hero-title">Laptop, Desktop &amp; Phone Repair</h1>
                 <p class="hero-subtitle">Android, iOS and tablets repaired in Las Piñas. By appointment. Desktop repair
-                    starts at ₱500.</p>
+                    <span class="nowrap">starts at ₱500.</span></p>
                 <div class="hero-actions">
                     <span class="page-scroll"><a href="#contact" class="hero-btn hero-btn-primary">Book Appointment</a></span>
                     <span><a href="https://m.me/rnpcrepairshop" class="hero-btn hero-btn-secondary" target="_blank"
@@ -1396,6 +1416,7 @@
     <!-- END PAGE LEVEL PLUGINS -->
     <!-- BEGIN PAGE LEVEL SCRIPTS -->
     <script src="assets/onepage2/scripts/layout.js" type="text/javascript"></script>
+    <script src="assets/onepage2/scripts/hero-carousel.js" type="text/javascript"></script>
     <!-- END PAGE LEVEL SCRIPTS -->
     <script>
         jQuery(document).ready(function () {
