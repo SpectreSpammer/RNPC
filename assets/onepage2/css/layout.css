@@ -2891,3 +2891,86 @@ From chat gpt for video
 .cube-portfolio .cbp-l-filters-alignCenter .cbp-filter-item {
   border-radius: 999px;
 }
+
+/*==================================================
+  [CONTACTS]
+  Address, phone and email as cards like Core Values; dark, readable
+  text; the phone number is a tap-to-call link.
+==================================================*/
+.pre-footer {
+  background: #fff;
+  color: var(--rn-navy);
+}
+
+.pre-footer .contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+  font-style: normal;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .pre-footer .contact-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+.contact-card {
+  min-width: 0;
+  padding: 24px 20px;
+  background: #fff;
+  border: 1px solid #e6ebf1;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(31, 45, 61, 0.05);
+}
+
+.contact-card .value-icon {
+  margin: 0 auto 12px;
+}
+
+.contact-card h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rn-gray);
+}
+
+.contact-card p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--rn-navy);
+  overflow-wrap: break-word; /* the email breaks before the @ (<wbr>), mid-word only if it must */
+}
+
+.pre-footer .contact-card a {
+  color: var(--rn-red);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pre-footer .contact-card a:hover,
+.pre-footer .contact-card a:focus-visible {
+  color: var(--rn-red-dark);
+}
+
+/* the phone number: a large, easy tap target */
+.pre-footer .contact-card a[href^="tel:"] {
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 20px;
+}
+
+.pre-footer .map-embed {
+  max-width: 960px;
+  margin-top: 24px;
+  border-radius: 16px;
+  overflow: hidden;
+}
