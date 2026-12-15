@@ -2674,6 +2674,15 @@ From chat gpt for video
 #portfolio #filters-container {
   margin-top: -10px;
 }
+/* Portfolio: every photo fills its card width at its own aspect ratio,
+   also before the grid script has laid the cards out (without this the
+   width/height attributes or the file's own size would apply) */
+#grid-container .cbp-item img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
 /* Our Facebook Pages: no stray margin under the last line of a card
    (a floated column keeps it, adding space above the section bottom) */
 #about .services > :last-child {

@@ -35,6 +35,32 @@
 
 
     /*********************************
+        re-layout after a resize
+     *********************************/
+    // Cube Portfolio 2.1.1 skips its own resize layout whenever
+    // window.innerHeight equals screen.height (fullscreen, app-mode and
+    // some phone browsers, device emulators), which leaves the desktop
+    // columns on a phone-sized screen. When the grid width has changed
+    // and the plugin did not catch up, run its layout steps here.
+    var resizeTimer;
+    $(window).on('resize.rnpcGrid orientationchange.rnpcGrid', function() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function() {
+            var cbp = $.data(gridContainer[0], 'cubeportfolio'),
+                width = gridContainer.outerWidth();
+            if (!cbp || !cbp.blocksObj || cbp.width === width) {
+                return;
+            }
+            cbp.width = width;
+            cbp._responsiveLayout();
+            cbp._layout();
+            cbp.positionateItems();
+            cbp._resizeMainContainer();
+        }, 200); // after the plugin's own 80ms debounce
+    });
+
+
+    /*********************************
         add listener for filters
      *********************************/
     if (filtersContainer.hasClass('cbp-l-filters-dropdown')) {
