@@ -1178,7 +1178,7 @@
                                 <li>Deep Cleaning</li>
                                 <li>Virus / Malware Removal</li>
                             </ul>
-                            <button type="button" class="price-btn" onclick="scrollToContactForm()">Book Now!</button>
+                            <button type="button" class="price-btn" onclick="scrollToContactForm(this)">Book Now!</button>
                         </div>
                         <div class="price-card price-card-featured">
                             <span class="value-icon" aria-hidden="true"><i class="fa fa-laptop"></i></span>
@@ -1192,7 +1192,7 @@
                                 <li>Troubleshooting</li>
                                 <li>Deep Cleaning</li>
                             </ul>
-                            <button type="button" class="price-btn" onclick="scrollToContactForm()">Book Now!</button>
+                            <button type="button" class="price-btn" onclick="scrollToContactForm(this)">Book Now!</button>
                         </div>
                         <div class="price-card">
                             <span class="value-icon" aria-hidden="true"><i class="fa fa-mobile"></i></span>
@@ -1204,7 +1204,7 @@
                                 <li>Bypass / Jailbreak</li>
                                 <li>Mi, Apple, Google, Huawei Account Removal</li>
                             </ul>
-                            <button type="button" class="price-btn" onclick="scrollToContactForm()">Book Now!</button>
+                            <button type="button" class="price-btn" onclick="scrollToContactForm(this)">Book Now!</button>
                         </div>
                         <div class="price-card">
                             <span class="value-icon" aria-hidden="true"><i class="fa fa-globe"></i></span>
@@ -1217,7 +1217,7 @@
                                 <li>Free 3 months domain</li>
                                 <li>Photo Enhancements</li>
                             </ul>
-                            <button type="button" class="price-btn" onclick="scrollToContactForm()">Book Now!</button>
+                            <button type="button" class="price-btn" onclick="scrollToContactForm(this)">Book Now!</button>
                         </div>
                         <div class="price-card">
                             <span class="value-icon" aria-hidden="true"><i class="fa fa-print"></i></span>
@@ -1230,7 +1230,7 @@
                                 <li>Calling Cards</li>
                                 <li>Photo Albums</li>
                             </ul>
-                            <button type="button" class="price-btn" onclick="scrollToContactForm()">Book Now!</button>
+                            <button type="button" class="price-btn" onclick="scrollToContactForm(this)">Book Now!</button>
                         </div>
                         <div class="price-card">
                             <span class="value-icon" aria-hidden="true"><i class="fa fa-home"></i></span>
@@ -1244,7 +1244,7 @@
                                 <li>Metro Manila</li>
                                 <li>Outside of Metro Manila</li>
                             </ul>
-                            <button type="button" class="price-btn" onclick="scrollToContactForm()">Book Now!</button>
+                            <button type="button" class="price-btn" onclick="scrollToContactForm(this)">Book Now!</button>
                         </div>
                     </div>
                     <!-- End Pricing -->
@@ -1255,53 +1255,64 @@
 
         <!-- BEGIN CONTACT SECTION -->
         <section id="contact">
-            <!-- Footer -->
-            <div class="footer">
+            <!-- Booking form -->
+            <div class="booking-bg">
                 <div class="container">
-                    <div class="row">
-                        <div class="col-sm-6">
-                            <div class="heading-left-light">
-                                <h2>RN Enterprise Quotation Form</h2>
-                                <p>Please fill up the form <br> for booking of schedule.</p>
+                    <div class="heading-light">
+                        <h2>RN Enterprise Quotation Form</h2>
+                        <p>Please fill up the form for booking of schedule.</p>
+                    </div>
+                    <form id="contactForm" class="booking-form" action="https://formspree.io/f/mgegbbgy" method="POST">
+                        <input type="hidden" name="_subject" value="New inquiry from contact form">
+                        <input type="hidden" name="g-recaptcha-response" id="captchaResponse">
+                        <div class="booking-grid">
+                            <div class="booking-field">
+                                <label for="bf-name">Name</label>
+                                <input id="bf-name" type="text" name="name" class="form-control" autocomplete="name" required>
+                            </div>
+                            <div class="booking-field">
+                                <label for="bf-address">Complete address</label>
+                                <input id="bf-address" type="text" name="location" class="form-control" autocomplete="street-address" required>
+                            </div>
+                            <div class="booking-field">
+                                <label for="bf-email">Email</label>
+                                <input id="bf-email" type="email" name="email" class="form-control" autocomplete="email" required>
+                            </div>
+                            <div class="booking-field">
+                                <label for="bf-phone">Phone number</label>
+                                <input id="bf-phone" type="tel" name="phone" class="form-control" autocomplete="tel" required>
+                            </div>
+                            <div class="booking-field">
+                                <label for="bf-service">Service</label>
+                                <select id="bf-service" name="inquiry" class="form-control" required>
+                                    <option value="" selected disabled>Choose a service</option>
+                                    <option>Desktop Repair</option>
+                                    <option>Laptop and Tablet Repair</option>
+                                    <option>Cellphone &amp; Tablet Repair</option>
+                                    <option>IT Solutions</option>
+                                    <option>Printing Services</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="booking-field">
+                                <label for="bf-visit">Shop appointment or Home service</label>
+                                <select id="bf-visit" name="brand_model" class="form-control">
+                                    <option value="" selected disabled>Choose one</option>
+                                    <option>Shop appointment</option>
+                                    <option>Home service</option>
+                                </select>
+                            </div>
+                            <div class="booking-field booking-field-wide">
+                                <label for="bf-details">More details</label>
+                                <textarea id="bf-details" rows="5" name="details" class="form-control"></textarea>
                             </div>
                         </div>
-                        <div class="col-sm-6">
-                            <form id="contactForm" action="https://formspree.io/f/mgegbbgy" method="POST">
-                                <input type="hidden" name="_subject" value="New inquiry from contact form">
-                                <input type="hidden" name="g-recaptcha-response" id="captchaResponse">
-                                <div class="form">
-                                    <div class="form-wrap">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <input type="text" name="name" placeholder="Your Name" class="form-control" required>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <input type="text" name="location" placeholder="Complete Address" class="form-control" required>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <input type="email" name="email" placeholder="Your Email" class="form-control" required>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <input type="tel" name="phone" placeholder="Phone Number" class="form-control" required>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <input type="text" name="inquiry" placeholder="What kind of Services?" class="form-control" required>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <input type="text" name="brand_model" placeholder="Walk-in or Home Service" class="form-control">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <textarea rows="8" name="details" placeholder="More Details ..." class="border-top-transparent form-control mt-3"></textarea>
-                                <div class="g-recaptcha mb-3" data-sitekey="6LdxyY4qAAAAAMsmjd815F_cKUY4MQJZsIsZGsMo"></div>
-                                <button type="submit" class="btn btn-danger btn-md btn-block mt-3">Submit</button>
-                            </form>
-                        </div>
-                    </div><!-- //end row -->
+                        <div class="g-recaptcha" data-sitekey="6LdxyY4qAAAAAMsmjd815F_cKUY4MQJZsIsZGsMo"></div>
+                        <button type="submit" class="booking-submit">Submit</button>
+                    </form>
                 </div>
             </div>
-            <!-- End Footer -->
+            <!-- End Booking form -->
 
         </section>
         <!-- Footer Coypright -->

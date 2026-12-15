@@ -2573,7 +2573,7 @@ From chat gpt for video
 #client .clients,
 .portfolio,
 .pricing-bg,
-#contact .footer,
+.booking-bg,
 .pre-footer {
   padding-top: var(--rn-section-y);
   padding-bottom: var(--rn-section-y);
@@ -2737,4 +2737,123 @@ From chat gpt for video
    (a floated column keeps it, adding space above the section bottom) */
 #about .services > :last-child {
   margin-bottom: 0;
+}
+
+/*==================================================
+  [BOOKING FORM]
+  Centered heading, white card with labelled fields on a navy band.
+==================================================*/
+.booking-bg {
+  background: var(--rn-navy);
+}
+
+.booking-form {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .booking-form {
+    padding: 32px;
+  }
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .booking-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .booking-field-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.booking-field label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--rn-navy);
+}
+
+.booking-form .form-control {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #c9d2dd;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--rn-navy);
+  font-size: 16px; /* 16px keeps iPhones from zooming in on focus */
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.booking-form textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.booking-form select.form-control {
+  padding-right: 36px;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235b6776' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
+}
+
+.booking-form select.form-control:invalid {
+  color: var(--rn-gray);
+}
+
+.booking-form .form-control:focus {
+  border-color: var(--rn-red);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.15);
+}
+
+.booking-form .g-recaptcha {
+  margin-top: 20px;
+}
+
+/* the reCAPTCHA box is a fixed 304px wide: shrink it on the narrowest phones */
+@media (max-width: 359px) {
+  .booking-form .g-recaptcha {
+    transform: scale(0.82);
+    transform-origin: 0 0;
+    height: 64px;
+  }
+}
+
+.booking-submit {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--rn-red);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.booking-submit:hover,
+.booking-submit:focus-visible {
+  background: var(--rn-red-dark);
 }
