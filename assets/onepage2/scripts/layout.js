@@ -55,49 +55,6 @@ var Layout = function () {
         })  
     }
 
-    var handleOWL = function () {
-        
-        var handleActiveSlide = function(type) {            
-            var item = $('.owl-carousel .owl-item.center').find('.item');
-            var quotaId = item.attr('data-quote');
-
-            $('.client-quote.active').removeClass('active');
-            $(quotaId).addClass('active');
-        }
-
-        var logos = $(".owl-carousel").owlCarousel({
-            pagination: false,
-            navigation: false,
-            items: 7,
-            margin: 0,
-            center: true,
-            autoplay: true,
-            loop: true,
-            stopOnHover: true,
-            slideSpeed: 400,
-            addClassActive: true,
-            rewindNav: false,
-            touchDrag: true,
-            mouseDrag: true,
-            responsive : {
-                0    : { items: 1},
-                320  : { items: 1},
-                480  : { items: 1},
-                700  : { items: 3},
-                975  : { items: 5},
-                1200 : { items: 7},
-                1400 : { items: 7},
-                1600 : { items: 7}
-            },
-            onTranslated    : function(el) {
-                handleActiveSlide('change');
-            },
-            onInitialized  : function(el) {
-                handleActiveSlide('init');
-            }
-        });
-    }
-
     // handle go to top button
     var handleGo2Top = function () {       
         var Go2TopOperation = function(){
@@ -152,18 +109,14 @@ var Layout = function () {
             // Parallax background
             handleParallax();
 
-            // Owl Carousel
-            handleOWL();
-
             // Handle one page scrollspy
             handleScrollspy();
 
-            // handle minimized header on page scroll
+            // handle minimized header on page scroll.
+            // Only toggle the header class here: the handlers above are set up once,
+            // and re-running them on every scroll stacked up duplicate listeners.
             $(window).scroll(function() {
                 handleHeaderOnScroll();
-                handleHeaderFixed();
-                handleParallax();
-                handleOWL();
             });
         },
 

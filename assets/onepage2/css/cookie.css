@@ -8,14 +8,3 @@
     text-align: center;
     z-index: 1000;
 }
-
-#cookieStatus {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    background: #f8f9fa;
-    padding: 10px;
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    z-index: 1001;
-}

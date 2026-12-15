@@ -1,4 +1,4 @@
-// Utility functions for cookie operations (from #1)
+// Utility functions for cookie operations
 function setCookie(name, value, days) {
     let expires = "";
     if (days) {
@@ -20,31 +20,29 @@ function getCookie(name) {
     return null;
 }
 
-function eraseCookie(name) {   
+function eraseCookie(name) {
     document.cookie = name +'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
 }
 
-// Specific functions for cookie consent (from #4)
+function hideCookieBanner() {
+    document.getElementById('cookieConsent').style.display = 'none';
+}
+
+// Cookie consent buttons
 function acceptCookies() {
     setCookie('cookieConsent', 'accepted', 30);
-    document.getElementById('cookieConsent').style.display = 'none';
-    document.getElementById('cookieStatus').innerHTML = 'Cookies accepted!';
+    hideCookieBanner();
 }
 
 function rejectCookies() {
     setCookie('cookieConsent', 'rejected', 30);
-    document.getElementById('cookieConsent').style.display = 'none';
-    document.getElementById('cookieStatus').innerHTML = 'Cookies rejected.';
+    hideCookieBanner();
 }
 
-// Check cookie consent status on page load
-window.onload = function() {
+// Hide the banner on page load if the visitor already chose
+window.addEventListener('load', function() {
     let consent = getCookie('cookieConsent');
-    if (consent === 'accepted') {
-        document.getElementById('cookieConsent').style.display = 'none';
-        document.getElementById('cookieStatus').innerHTML = 'Cookies accepted!';
-    } else if (consent === 'rejected') {
-        document.getElementById('cookieConsent').style.display = 'none';
-        document.getElementById('cookieStatus').innerHTML = 'Cookies rejected.';
+    if (consent === 'accepted' || consent === 'rejected') {
+        hideCookieBanner();
     }
-}
+});
