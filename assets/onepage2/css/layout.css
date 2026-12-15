@@ -1,31 +1,6 @@
 /*--------------------------------------------------
     [SASS PLACEHOLDER]
 ----------------------------------------------------*/
-/* Carousel Title */
-.carousel .carousel-title-v1,
-.carousel .carousel-title-v2,
-.carousel .carousel-title-v3 {
-  font-size: 60px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-/* Carousel Subtitle */
-.carousel .carousel-subtitle-v1,
-.carousel .carousel-subtitle-v2,
-.carousel .carousel-subtitle-v3 {
-  font-size: 21px;
-  font-weight: 600;
-}
-
-/* Carousel Position Left */
-.carousel .carousel-position-one,
-.carousel .carousel-position-two,
-.carousel .carousel-position-three {
-  position: absolute;
-  left: auto;
-}
-
 /*--------------------------------------------------
 	[PLACEHOLDER]
 ----------------------------------------------------*/
@@ -48,8 +23,146 @@
 	[PAGE HEADER]
 ----------------------------------------------------*/
 
+/* Brand colours and header height, shared by the new sections */
+:root {
+  --rn-red: #c62828;
+  --rn-red-dark: #a31f1f;
+  --rn-navy: #1f2d3d;
+  --rn-gray: #5b6776;
+  --rn-gray-light: #f3f5f8;
+  --rn-header-h: 82px; /* height of the fixed header */
+}
+
+/* HERO: replaces the old carousel. The hero starts under the fixed
+   header and pads itself by the header height, so there is no gap. */
 #intro {
-  margin-top: 70px; /* Adjust the value as needed */
+  margin-top: 0;
+}
+
+.hero {
+  padding: calc(var(--rn-header-h) + 16px) 0 40px;
+  background: var(--rn-gray-light);
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column; /* phones: image above text */
+  gap: 24px;
+}
+
+.hero-media img {
+  display: block;
+  width: 100%;
+  height: auto; /* keep the whole image: no cropping */
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(31, 45, 61, 0.12);
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 7vw, 52px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--rn-navy);
+}
+
+.hero-subtitle {
+  margin: 0 0 24px;
+  font-size: clamp(17px, 2.2vw, 20px);
+  line-height: 1.5;
+  color: var(--rn-gray);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-actions > * {
+  display: flex;
+  flex: 1 1 100%; /* phones: full-width buttons, one per row */
+}
+
+/* wider phones and tablets: two equal buttons side by side */
+@media (min-width: 480px) {
+  .hero-actions > * {
+    flex: 1 1 0;
+  }
+}
+
+.hero-btn {
+  flex: 1;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.hero-btn:hover,
+.hero-btn:focus {
+  text-decoration: none;
+}
+
+.hero-btn:focus-visible {
+  outline: 3px solid rgba(198, 40, 40, 0.35);
+  outline-offset: 2px;
+}
+
+.hero-btn-primary {
+  background: var(--rn-red);
+  color: #fff;
+}
+
+.hero-btn-primary:hover,
+.hero-btn-primary:focus {
+  background: var(--rn-red-dark);
+  color: #fff;
+}
+
+.hero-btn-secondary {
+  background: #fff;
+  border-color: var(--rn-navy);
+  color: var(--rn-navy);
+}
+
+.hero-btn-secondary:hover,
+.hero-btn-secondary:focus {
+  background: var(--rn-navy);
+  color: #fff;
+}
+
+/* desktop: text on the left, image on the right */
+@media (min-width: 992px) {
+  .hero {
+    padding: calc(var(--rn-header-h) + 48px) 0 72px;
+  }
+
+  .hero-inner {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 56px;
+  }
+
+  .hero-media,
+  .hero-text {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .hero-actions > * {
+    flex: 0 0 auto;
+  }
 }
 
 /* Page on Scroll */
@@ -69,7 +182,7 @@
 
 .page-header {
   padding: 0;
-  margin: 0 0 20px 0; /* Add a bottom margin */
+  margin: 0; /* no bottom margin: it added an empty gap above the hero on phones */
   border-bottom: none;
   /* Navbar */
   /* Navbar Toggle */
@@ -178,9 +291,7 @@
 @media (max-width: 991px) {
 
   /* 991px */
-  body {
-    padding-top: 80px;
-  }
+  /* body padding-top removed: the hero pads itself under the fixed header */
 
   .page-header {
     background: #fff;
@@ -2268,158 +2379,4 @@ From chat gpt for video
   display: table-cell;
   vertical-align: middle;
   text-align: center;
-}
-
-
-
-.carousel {
-  /* Carousel Item Background Images */
-  /* Carousel Titles */
-  /* Carousel Subtitles */
-  /* Carousel Positions */
-  /* Carousel Animation Delay */
-}
-
-.carousel .carousel-indicators {
-  bottom: 0;
-}
-
-.carousel .carousel-caption {
-  left: auto;
-  right: auto;
-  bottom: auto;
-  text-shadow: none;
-  text-align: inherit;
-  padding: 0;
-}
-
-.carousel .carousel-control.right,
-.carousel .carousel-control.left {
-  background-image: none;
-}
-
-.carousel .item {
-  width: 100%;
-  height: 100%;
-  min-height: 900px;
-}
-
-/* Media Queries for Responsive Design */
-@media (max-width: 1200px) {
-  .carousel .item {
-    min-height: 700px;
-  }
-}
-
-@media (max-width: 992px) {
-  .carousel .item {
-    min-height: 600px;
-  }
-}
-
-@media (max-width: 768px) {
-  .carousel .item {
-    min-height: 500px;
-  }
-}
-
-@media (max-width: 576px) {
-  .carousel .item {
-    min-height: 400px;
-  }
-}
-
-/* Additional Carousel Styles */
-.carousel .carousel-indicators {
-  bottom: 0;
-}
-
-.carousel .carousel-item-one {
-  background: url(../../../assets/onepage2/img/bg/Desktop\ Repairs.png);
-  background-size: cover;
-  background-position: center center;
-}
-
-.carousel .carousel-item-two {
-  background: url(../../../assets/onepage2/img/bg/Cellphone\ Repairs.png);
-  background-size: cover;
-  background-position: center center;
-}
-
-.carousel .carousel-item-three {
-  background: url(../../../assets/onepage2/img/bg/Laptop\ Repairs.png);
-  background-size: cover;
-  background-position: center center;
-}
-
-.carousel .carousel-item-four {
-  background: url(../../../assets/onepage2/img/bg/IT\ Solutions.png);
-  background-size: cover;
-  background-position: center center;
-}
-
-.carousel .carousel-title-v1 {
-  color: #fff;
-}
-
-.carousel .carousel-title-v2 {
-  color: #fff;
-}
-
-.carousel .carousel-title-v3 {
-  color: #bf5757;
-}
-
-.carousel .carousel-subtitle-v1 {
-  color: #80d0de;
-}
-
-.carousel .carousel-subtitle-v2 {
-  color: #a8c6d6;
-}
-
-.carousel .carousel-subtitle-v3 {
-  color: #a8c6d6;
-}
-
-.carousel .carousel-position-one {
-  top: 25%;
-}
-
-.carousel .carousel-position-two {
-  top: 45%;
-}
-
-.carousel .carousel-position-three {
-  top: 62%;
-}
-
-.carousel .carousel-caption .animate-delay {
-  animation-delay: 1s;
-}
-
-.carousel .carousel-item-four .carousel-title-v1 {
-  color: #fff;
-}
-
-.carousel .carousel-item-four .carousel-subtitle-v1 {
-  color: #80d0de;
-}
-
-/* Stylesheet design for under max-width: 768px */
-@media (max-width: 768px) {
-
-  /* 768px */
-  .carousel .carousel-title-v1 {
-    font-size: 40px;
-  }
-
-  .carousel .carousel-title-v2,
-  .carousel .carousel-title-v3 {
-    font-size: 30px;
-  }
-
-  .carousel .carousel-subtitle-v1 {
-    font-size: 18px;
-  }
 }
