@@ -2853,3 +2853,41 @@ From chat gpt for video
 .booking-submit:focus-visible {
   background: var(--rn-red-dark);
 }
+
+/*==================================================
+  [PORTFOLIO SHOW MORE]
+  8 photos first, then the rest of the chosen category.
+==================================================*/
+.pf-more-wrap {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.pf-more {
+  min-width: 200px;
+  min-height: 48px;
+  padding: 12px 28px;
+  border: 2px solid var(--rn-red);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--rn-red);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.pf-more:hover,
+.pf-more:focus-visible {
+  background: var(--rn-red);
+  color: #fff;
+}
+
+.pf-more[hidden] {
+  display: none;
+}
+
+/* filter tabs as rounded pills, like the other buttons */
+.cube-portfolio .cbp-l-filters-alignCenter .cbp-filter-item {
+  border-radius: 999px;
+}

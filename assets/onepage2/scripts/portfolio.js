@@ -3,7 +3,30 @@
 
     var gridContainer = $('#grid-container'),
         filtersContainer = $('#filters-container'),
+        moreButton = $('#pf-more'),
         wrap, filtersCallback;
+
+
+    /*********************************
+        show 8 photos, then "Show more"
+     *********************************/
+    // Before each filter the first 8 photos of that category get the
+    // class pf-top and the grid shows only those. "Show more" then shows
+    // the whole category. Choosing another filter starts again at 8.
+    var PF_LIMIT = 8,
+        currentFilter = '*';
+
+    function markTop(filter) {
+        var items = gridContainer.find('.cbp-item').removeClass('pf-top');
+        if (filter !== '*') {
+            items = items.filter(filter);
+        }
+        items.slice(0, PF_LIMIT).addClass('pf-top');
+        moreButton.prop('hidden', items.length <= PF_LIMIT);
+        return filter === '*' ? '.pf-top' : filter + '.pf-top';
+    }
+
+    var firstFilter = markTop(currentFilter);
 
 
     /*********************************
@@ -13,7 +36,7 @@
         layoutMode: 'grid',
         rewindNav: true,
         scrollByPage: false,
-        defaultFilter: '*',
+        defaultFilter: firstFilter,
         animationType: 'scaleSides',
         gapHorizontal: 20,
         gapVertical: 20,
@@ -95,12 +118,28 @@
         }
 
         // get cubeportfolio data and check if is still animating (reposition) the items.
-        if (!$.data(gridContainer[0], 'cubeportfolio').isAnimating) {
-            filtersCallback.call(null, me);
+        // (skip the click entirely, so the Show more state stays in step)
+        if ($.data(gridContainer[0], 'cubeportfolio').isAnimating) {
+            return;
         }
+        filtersCallback.call(null, me);
 
-        // filter the items
-        gridContainer.cubeportfolio('filter', me.data('filter'), function() {});
+        // filter the items (first 8 only)
+        currentFilter = me.data('filter');
+        gridContainer.cubeportfolio('filter', markTop(currentFilter), function() {});
+    });
+
+    moreButton.on('click', function() {
+        var cbp = $.data(gridContainer[0], 'cubeportfolio');
+        if (cbp && cbp.isAnimating) {
+            return;
+        }
+        var firstNew = gridContainer.find('.cbp-item').filter(currentFilter === '*' ? '*' : currentFilter).not('.pf-top').first();
+        moreButton.prop('hidden', true);
+        gridContainer.cubeportfolio('filter', currentFilter, function() {
+            // keep keyboard users in place: move focus to the first new photo
+            firstNew.find('.cbp-lightbox').trigger('focus');
+        });
     });
 
 
