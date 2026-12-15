@@ -2178,73 +2178,156 @@ END
 	[PRICING]
 ----------------------------------------------------*/
 .pricing-bg {
-  padding: 50px 0 50px 0;
   background: #f7fafd;
-  /* Prcing Red */
 }
 
-.pricing-bg .pricing {
-  padding: 50px;
-  text-align: center;
-  border: 2px solid #aebcc7;
+/* Pricing cards: same look as Core Values. 1 column on phones, 2 on
+   tablets, 3 on desktop; every card the same height, buttons aligned */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
 }
 
-.pricing-bg .pricing img {
-  width: 60px;
-  height: auto;
-  margin-bottom: 30px;
+@media (min-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 20px;
+  }
 }
 
-.pricing-bg .pricing h4 {
-  font-size: 27px;
-  margin: 0 0 15px;
-  color: #3f5263;
+@media (min-width: 992px) {
+  .pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
 }
 
-.pricing-bg .pricing span {
-  display: block;
-  font-size: 16px;
+.price-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e6ebf1;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(31, 45, 61, 0.05);
+}
+
+.price-card h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
   font-weight: 600;
-  text-transform: uppercase;
-  color: #3f5263;
+  line-height: 1.3;
+  color: var(--rn-navy);
 }
 
-.pricing-bg .pricing .pricing-features {
+.price-card .price {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--rn-navy);
+}
+
+.price-card .price span {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rn-gray);
+}
+
+.price-card .price-note {
+  margin: 6px 0 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eef1f5;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--rn-gray);
+}
+
+.price-card .price-list-title {
+  margin: 16px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rn-navy);
+}
+
+.price-card .price-features {
+  margin: 12px 0 24px;
   padding: 0;
-  margin: 35px 0;
   list-style: none;
 }
 
-.pricing-bg .pricing .pricing-features li {
-  padding: 3px 0;
+.price-card .price-list-title + .price-features {
+  margin-top: 6px;
+}
+
+.price-card .price-features li {
+  position: relative;
+  padding: 4px 0 4px 26px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #3d4a5a;
+}
+
+.price-card .price-features li:before {
+  content: "\f00c"; /* Font Awesome check */
+  position: absolute;
+  top: 5px;
+  left: 0;
+  font-family: FontAwesome;
+  font-size: 13px;
+  color: var(--rn-red);
+}
+
+.price-btn {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-top: auto;
+  padding: 12px 20px;
+  border: 2px solid var(--rn-red);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--rn-red);
   font-size: 16px;
-  text-transform: capitalize;
-  color: #8693a7;
-}
-
-.pricing-bg .pricing-red {
-  border: none;
-  padding: 80px 0;
-  background: #d15d5d;
-}
-
-.pricing-bg .pricing-red h4,
-.pricing-bg .pricing-red span {
-  color: #fff;
-}
-
-.pricing-bg .pricing-red .pricing-features li {
-  color: #f7a0a0;
-}
-
-/* list heading inside a pricing card (was a <span> inside the <ul>) */
-.pricing-bg .pricing .pricing-features li.pricing-features-title {
   font-weight: 600;
-  text-transform: uppercase;
-  color: #3f5263;
+  line-height: 1.2;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
-.pricing-bg .pricing-red .pricing-features li.pricing-features-title {
+
+.price-btn:hover,
+.price-btn:focus-visible {
+  background: var(--rn-red);
   color: #fff;
+}
+
+/* the one highlighted card */
+.price-card-featured {
+  border: 2px solid var(--rn-red);
+  box-shadow: 0 10px 28px rgba(198, 40, 40, 0.14);
+}
+
+.price-card-featured .price-btn {
+  background: var(--rn-red);
+  color: #fff;
+}
+
+.price-card-featured .price-btn:hover,
+.price-card-featured .price-btn:focus-visible {
+  border-color: var(--rn-red-dark);
+  background: var(--rn-red-dark);
+}
+
+/* Book buttons and #contact links stop below the fixed header */
+#contact {
+  scroll-margin-top: calc(var(--rn-header-h) + 2px); /* header is 83px on phones */
 }
 
 /* "Coming soon" label on Facebook page cards without a page yet */
@@ -2257,28 +2340,6 @@ END
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.02em;
-}
-
-/* Stylesheet design for above 992px */
-@media (min-width: 992px) {
-
-  /* 992px */
-  /* Prcing Red */
-  .pricing {
-    margin-top: 50px;
-  }
-
-  .pricing-red {
-    margin-top: 20px;
-  }
-
-  .pricing.no-right-brd {
-    border-right: none;
-  }
-
-  .pricing.no-left-brd {
-    border-left: none;
-  }
 }
 
 /*-------------------------------------------------
@@ -2658,17 +2719,6 @@ From chat gpt for video
   }
 }
 
-/* Pricing: keep the staggered cards, but measure the gap from the tallest
-   (red) card so it matches the other sections */
-@media (min-width: 992px) {
-  .pricing {
-    margin-top: 30px;
-  }
-
-  .pricing-red {
-    margin-top: 0;
-  }
-}
 /* Portfolio: the filter buttons have a 10px top margin (spacing when they
    wrap); pull their row up so the gap under the heading matches */
 #portfolio #filters-container {
