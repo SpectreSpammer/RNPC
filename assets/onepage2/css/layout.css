@@ -2773,6 +2773,12 @@ From chat gpt for video
   outline-offset: 2px;
 }
 
+/* photos hidden by a filter (or behind "Show more") must not take the
+   keyboard: opening one gives an empty popup */
+.cube-portfolio .cbp-item-off .cbp-lightbox {
+  visibility: hidden;
+}
+
 /*==================================================
   [CONTACTS]
   Address, phone and email as cards like Core Values; dark, readable
