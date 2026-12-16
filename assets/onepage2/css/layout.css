@@ -2301,8 +2301,16 @@ From chat gpt for video
 
 .cbp-popup-lightbox-title {
   padding-right: 70px;
-  font: 400 20px / 18px "Open Sans", sans-serif;
+  font: 400 20px / 26px "Open Sans", sans-serif;
   color: #eee;
+}
+
+/* smaller on phones, so a long caption stays at two or three lines */
+@media (max-width: 767px) {
+  .cbp-popup-lightbox-title {
+    font-size: 16px;
+    line-height: 22px;
+  }
 }
 
 .cube-portfolio .cbp-l-filters-alignCenter .cbp-filter-item {
