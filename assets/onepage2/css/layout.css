@@ -2058,9 +2058,10 @@ a:focus {
   flex-direction: column;
   padding: 24px;
   background: #fff;
-  border: 1px solid #e6ebf1;
+  border: 2px solid #e6ebf1;
   border-radius: 16px;
   box-shadow: 0 4px 14px rgba(31, 45, 61, 0.05);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
 }
 
 .price-card h3 {
@@ -2151,27 +2152,32 @@ a:focus {
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
-.price-btn:hover,
 .price-btn:focus-visible {
   background: var(--rn-red);
   color: #fff;
 }
 
-/* the one highlighted card */
-.price-card-featured {
-  border: 2px solid var(--rn-red);
+/* All cards start equal. A card lights up for a mouse over it, or when
+   its button has keyboard focus. (hover: hover) keeps phones from
+   leaving a card highlighted after a tap. */
+@media (hover: hover) {
+  .price-card:hover {
+    border-color: var(--rn-red);
+    box-shadow: 0 10px 28px rgba(198, 40, 40, 0.14);
+    transform: translateY(-4px);
+  }
+
+  .price-card:hover .price-btn {
+    background: var(--rn-red);
+    color: #fff;
+  }
+}
+
+/* :focus-visible, not :focus, so a tap or click does not count */
+.price-card:has(.price-btn:focus-visible) {
+  border-color: var(--rn-red);
   box-shadow: 0 10px 28px rgba(198, 40, 40, 0.14);
-}
-
-.price-card-featured .price-btn {
-  background: var(--rn-red);
-  color: #fff;
-}
-
-.price-card-featured .price-btn:hover,
-.price-card-featured .price-btn:focus-visible {
-  border-color: var(--rn-red-dark);
-  background: var(--rn-red-dark);
+  transform: translateY(-4px);
 }
 
 /* Book buttons and #contact links stop below the fixed header */
