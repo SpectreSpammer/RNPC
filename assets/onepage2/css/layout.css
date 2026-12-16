@@ -2974,3 +2974,73 @@ From chat gpt for video
   border-radius: 16px;
   overflow: hidden;
 }
+
+/*==================================================
+  [HEADER BRAND]
+  Round badge (48px tall) with the business name beside it.
+  Uses the brand's existing height (82px, 70px scrolled on desktop),
+  so the header stays the same height.
+==================================================*/
+.page-header .navbar-brand.rn-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 0;
+  padding-bottom: 0;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.page-header .navbar-brand img.rn-badge {
+  flex: 0 0 auto;
+  width: auto;
+  height: 48px;
+  max-width: none;
+  max-height: none;
+}
+
+.rn-brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.rn-brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--rn-navy);
+}
+
+.rn-brand-tag {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--rn-gray);
+}
+
+/* phones under 480px: name only */
+@media (max-width: 479px) {
+  .rn-brand-tag {
+    display: none;
+  }
+}
+
+/* 992-1199px: the badge + name is ~110px wider than the old logo, so the
+   menu links get 8px side padding (was 12px) to stay on the logo's row */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .page-header .navbar-nav li>a {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+/* the two badge copies swap on scroll; only the visible one takes space */
+@media (max-width: 991px) {
+  .page-header .navbar-brand img.logo-scroll {
+    display: block;
+  }
+}
