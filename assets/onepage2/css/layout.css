@@ -2924,6 +2924,40 @@ From chat gpt for video
   background: #f7fafd;
 }
 
+.google-rating {
+  margin: 0 0 var(--rn-heading-gap);
+  text-align: center;
+}
+
+.google-rating-stars {
+  color: #f5a623; /* same gold as the review cards */
+  font-size: 24px;
+  letter-spacing: 3px;
+}
+
+.google-rating p {
+  margin: 8px 0 4px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--rn-navy);
+}
+
+#client .google-rating a {
+  display: inline-block;
+  padding: 10px 4px; /* easy to tap */
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--rn-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#client .google-rating a:hover,
+#client .google-rating a:focus-visible {
+  color: var(--rn-red-dark);
+}
+
 .review-grid {
   display: grid;
   grid-template-columns: 1fr;
