@@ -2245,8 +2245,7 @@ Pre-Footer and pre-footer elements
 }
 @media (min-width: 768px) {
   .pre-footer .map-embed iframe {
-    height: auto;
-    aspect-ratio: 4 / 3;
+    height: 420px;
   }
 }
 
