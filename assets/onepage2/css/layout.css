@@ -3038,3 +3038,21 @@ From chat gpt for video
   line-height: 1.4;
   color: var(--rn-gray);
 }
+
+/*==================================================
+  [FADE IN]
+  Set by scripts/fade-in.js only, so nothing is hidden without it.
+  Not used when printing or with "reduce motion" switched on.
+==================================================*/
+@media screen and (prefers-reduced-motion: no-preference) {
+  .rn-fade {
+    opacity: 0.3;
+    transform: translateY(24px);
+  }
+
+  .rn-fade.rn-fade-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+  }
+}
