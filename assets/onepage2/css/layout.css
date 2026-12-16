@@ -2760,6 +2760,19 @@ From chat gpt for video
   border-radius: 999px;
 }
 
+/* the tabs are real buttons (keyboard), without the browser's button look */
+.cbp-l-filters-alignCenter button.cbp-filter-item {
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  letter-spacing: inherit;
+}
+
+.cube-portfolio .cbp-l-filters-alignCenter .cbp-filter-item:focus-visible {
+  outline: 3px solid var(--rn-red);
+  outline-offset: 2px;
+}
+
 /*==================================================
   [CONTACTS]
   Address, phone and email as cards like Core Values; dark, readable

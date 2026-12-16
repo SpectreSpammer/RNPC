@@ -111,6 +111,7 @@
     } else {
         filtersCallback = function(me) {
             me.addClass('cbp-filter-item-active').siblings().removeClass('cbp-filter-item-active');
+            me.attr('aria-pressed', 'true').siblings().attr('aria-pressed', 'false');
         };
     }
 
