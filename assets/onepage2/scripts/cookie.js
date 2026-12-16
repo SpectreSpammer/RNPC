@@ -26,7 +26,17 @@ function eraseCookie(name) {
 
 function hideCookieBanner() {
     document.getElementById('cookieConsent').style.display = 'none';
+    publishCookieHeight();
 }
+
+// On phones the back-to-top button sits above the banner, so tell the
+// stylesheet how tall the banner is (0 once it is hidden).
+function publishCookieHeight() {
+    var banner = document.getElementById('cookieConsent');
+    document.documentElement.style.setProperty('--rn-cookie-h', banner.offsetHeight + 'px');
+}
+publishCookieHeight();
+window.addEventListener('resize', publishCookieHeight);
 
 // Cookie consent buttons
 function acceptCookies() {
@@ -44,5 +54,7 @@ window.addEventListener('load', function() {
     let consent = getCookie('cookieConsent');
     if (consent === 'accepted' || consent === 'rejected') {
         hideCookieBanner();
+    } else {
+        publishCookieHeight();
     }
 });

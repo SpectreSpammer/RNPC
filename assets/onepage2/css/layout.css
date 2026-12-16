@@ -3078,3 +3078,75 @@ From chat gpt for video
     transition: opacity 0.45s ease-out, transform 0.45s ease-out;
   }
 }
+
+/*==================================================
+  [ACTION BAR]
+  Phones only (below 768px): Call, Message and Book fixed to the
+  bottom. The cookie banner and back-to-top button sit above it.
+==================================================*/
+.action-bar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --rn-bar-h: 64px;
+  }
+
+  body {
+    padding-bottom: var(--rn-bar-h); /* the footer stays readable */
+  }
+
+  .action-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+    display: flex;
+    gap: 8px;
+    height: var(--rn-bar-h);
+    padding: 8px 10px;
+    background: #fff;
+    border-top: 1px solid #e6ebf1;
+    box-shadow: 0 -4px 14px rgba(31, 45, 61, 0.08);
+  }
+
+  .action-bar a {
+    flex: 1 1 auto; /* wider for the longer word */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    border: 2px solid var(--rn-red);
+    border-radius: 999px;
+    color: var(--rn-red);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .action-bar a.action-book {
+    background: var(--rn-red);
+    color: #fff;
+  }
+
+  .action-bar a:focus-visible {
+    outline: 3px solid var(--rn-navy);
+    outline-offset: 1px;
+  }
+
+  body #cookieConsent {
+    bottom: var(--rn-bar-h);
+  }
+
+  body .go2top {
+    bottom: calc(var(--rn-bar-h) + var(--rn-cookie-h, 0px) + 8px);
+  }
+
+  /* room under the copyright line for the back-to-top button */
+  .footer {
+    padding-bottom: 52px;
+  }
+}
