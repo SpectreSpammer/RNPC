@@ -2779,6 +2779,15 @@ From chat gpt for video
   visibility: hidden;
 }
 
+/* keyboard focus on a photo link: show the hover overlay and outline the
+   photo, so it is clear where you are */
+.cube-portfolio .cbp-caption .cbp-caption-activeWrap:has(.cbp-lightbox:focus-visible) {
+  opacity: 1;
+  top: 0;
+  outline: 3px solid var(--rn-red);
+  outline-offset: -3px;
+}
+
 /*==================================================
   [CONTACTS]
   Address, phone and email as cards like Core Values; dark, readable
