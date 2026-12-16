@@ -2788,6 +2788,15 @@ From chat gpt for video
   outline-offset: -3px;
 }
 
+/* the popup's buttons on the dark backdrop */
+.cbp-popup-lightbox .cbp-popup-close:focus-visible,
+.cbp-popup-lightbox .cbp-popup-prev:focus-visible,
+.cbp-popup-lightbox .cbp-popup-next:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
 /*==================================================
   [CONTACTS]
   Address, phone and email as cards like Core Values; dark, readable

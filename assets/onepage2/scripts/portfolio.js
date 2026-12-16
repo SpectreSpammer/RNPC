@@ -163,6 +163,81 @@
 
 
     /*********************************
+        photo popup: buttons work with Tab
+     *********************************/
+    // The plugin builds Close, Previous and Next from plain divs. Make
+    // them buttons, keep Tab inside the open popup, and go back to the
+    // photo it was opened from when it closes.
+    var popupButtons = ['.cbp-popup-close', '.cbp-popup-prev', '.cbp-popup-next'],
+        opener = null;
+
+    function openPopup() {
+        return $('.cbp-popup-lightbox:visible');
+    }
+
+    // this runs just before the plugin's own handler opens the popup
+    gridContainer.on('click', '.cbp-lightbox', function() {
+        var link = this;
+        setTimeout(function() {
+            var popup = openPopup();
+            if (!popup.length) {
+                return;
+            }
+            opener = link;
+            popup.attr({ role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Photo viewer' });
+            popup.find(popupButtons.join()).attr({ role: 'button', tabindex: '0' });
+            popup.find('.cbp-popup-close').attr('aria-label', 'Close');
+            popup.find('.cbp-popup-prev').attr('aria-label', 'Previous photo');
+            popup.find('.cbp-popup-next').attr('aria-label', 'Next photo');
+            // the buttons stay hidden until the photo has loaded
+            var waiting = setInterval(function() {
+                if (!openPopup().length) {
+                    clearInterval(waiting);
+                } else if (popup.hasClass('cbp-popup-ready')) {
+                    clearInterval(waiting);
+                    popup.find('.cbp-popup-close').trigger('focus');
+                }
+            }, 50);
+        }, 0);
+    });
+
+    $(document).on('keydown.rnpcPopup', function(e) {
+        var popup = openPopup(),
+            buttons, i;
+        if (!popup.length) {
+            return;
+        }
+        if (e.which === 9) { // Tab: Close, Previous, Next, then round again
+            e.preventDefault();
+            buttons = $.map(popupButtons, function(selector) {
+                return popup.find(selector).filter(':visible').get();
+            });
+            i = $.inArray(document.activeElement, buttons);
+            if (i === -1) {
+                i = e.shiftKey ? 0 : -1;
+            }
+            i = (i + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length;
+            buttons[i].focus();
+        } else if ((e.which === 13 || e.which === 32) && $(e.target).is(popupButtons.join())) {
+            e.preventDefault();
+            if (!e.originalEvent.repeat) {
+                e.target.click();
+            }
+        }
+    });
+
+    // closed by the button, the backdrop or Esc
+    $(document).on('click.rnpcPopup keydown.rnpcPopup', function() {
+        setTimeout(function() {
+            if (opener && !openPopup().length) {
+                opener.focus({ preventScroll: true });
+                opener = null;
+            }
+        }, 0);
+    });
+
+
+    /*********************************
         activate counter for filters
      *********************************/
     gridContainer.cubeportfolio('showCounter', filtersContainer.find('.cbp-filter-item'), function() {
