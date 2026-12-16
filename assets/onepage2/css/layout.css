@@ -2931,7 +2931,30 @@ From chat gpt for video
 .google-rating-stars {
   color: #f5a623; /* same gold as the review cards */
   font-size: 24px;
-  letter-spacing: 3px;
+}
+
+.google-rating-stars > * {
+  margin: 0 2px;
+}
+
+/* a part-filled star: a grey one with a gold one clipped on top */
+.google-rating-stars .star-part {
+  position: relative;
+  display: inline-block;
+  line-height: 1; /* so both layers line up */
+}
+
+.google-rating-stars .star-part .fa {
+  color: #d5dbe3;
+}
+
+.google-rating-stars .star-part .star-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  overflow: hidden;
+  color: #f5a623;
 }
 
 .google-rating p {
