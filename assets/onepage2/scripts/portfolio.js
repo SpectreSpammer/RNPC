@@ -4,15 +4,18 @@
     var gridContainer = $('#grid-container'),
         filtersContainer = $('#filters-container'),
         moreButton = $('#pf-more'),
+        lessButton = $('#pf-less'),
+        section = document.getElementById('portfolio'),
         wrap, filtersCallback;
 
 
     /*********************************
-        show 8 photos, then "Show more"
+        show 8 photos, then "Show more" / "Show less"
      *********************************/
     // Before each filter the first 8 photos of that category get the
     // class pf-top and the grid shows only those. "Show more" then shows
-    // the whole category. Choosing another filter starts again at 8.
+    // the whole category and "Show less" goes back to 8. Only one of the
+    // two buttons shows. Choosing another filter starts again at 8.
     var PF_LIMIT = 8,
         currentFilter = '*';
 
@@ -23,6 +26,7 @@
         }
         items.slice(0, PF_LIMIT).addClass('pf-top');
         moreButton.prop('hidden', items.length <= PF_LIMIT);
+        lessButton.prop('hidden', true);
         return filter === '*' ? '.pf-top' : filter + '.pf-top';
     }
 
@@ -136,10 +140,24 @@
         }
         var firstNew = gridContainer.find('.cbp-item').filter(currentFilter === '*' ? '*' : currentFilter).not('.pf-top').first();
         moreButton.prop('hidden', true);
+        lessButton.prop('hidden', false);
         gridContainer.cubeportfolio('filter', currentFilter, function() {
             // keep keyboard users in place: move focus to the first new photo
             firstNew.find('.cbp-lightbox').trigger('focus');
         });
+    });
+
+
+    lessButton.on('click', function() {
+        var cbp = $.data(gridContainer[0], 'cubeportfolio');
+        if (cbp && cbp.isAnimating) {
+            return;
+        }
+        gridContainer.cubeportfolio('filter', markTop(currentFilter), function() {});
+        // back to the top of the section; keyboard users continue from there
+        section.setAttribute('tabindex', '-1');
+        section.focus({ preventScroll: true });
+        section.scrollIntoView({ behavior: 'smooth' });
     });
 
 
